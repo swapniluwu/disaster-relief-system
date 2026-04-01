@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # e-Disaster Relief Distribution & Coordination System
 
 Production-style MERN web app to coordinate disaster relief requests, inventory, and aid distribution across stakeholders.
@@ -119,3 +120,6 @@ npm run dev
 - File upload (proof/ID) using cloud storage.
 - Geo map view using Google Maps or Leaflet.
 - Add test coverage (Jest + Supertest + React Testing Library).
+=======
+# disaster-relief-system
+>>>>>>> 0f0a7f248dec52b2a481051b177d2deb665a4f4e
