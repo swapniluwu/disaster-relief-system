@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Report Disaster</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #eef2f3, #dfe9f3);
+      font-family: 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Keyframe Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes glow {
+      0% { box-shadow: 0 0 5px rgba(255, 78, 80, 0.5); }
+      50% { box-shadow: 0 0 20px rgba(255, 78, 80, 0.8); }
+      100% { box-shadow: 0 0 5px rgba(255, 78, 80, 0.5); }
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(-100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* Navbar */
+    /* SAME NAVBAR AS DASHBOARD */
+.navbar {
+  background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+  backdrop-filter: blur(6px);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-size: 1.3rem;
+}
+
+.navbar-nav .nav-link {
+  position: relative;
+  margin: 0 10px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background: #f9d423;
+  transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover::after {
+  width: 100%;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #f9d423 !important;
+}
+
+.navbar-nav .nav-link.active {
+  color: #f9d423 !important;
+}
+    /* Glass Effect Form */
+    .form-container {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .form-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+    }
+
+    /* Inputs */
+    .form-control, .form-select {
+      border-radius: 10px;
+      padding: 10px;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .form-control:focus, .form-select:focus {
+      box-shadow: 0 0 10px rgba(255, 78, 80, 0.3);
+      border-color: #ff4e50;
+      transform: scale(1.02);
+    }
+
+    /* Labels */
+    .form-label {
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .form-label i {
+      margin-right: 8px;
+      transition: transform 0.3s ease;
+    }
+
+    .mb-3:hover .form-label i {
+      transform: scale(1.2);
+    }
+
+    /* Button */
+    .btn-submit {
+      background: linear-gradient(135deg, #ff4e50, #f9d423);
+      border: none;
+      border-radius: 25px;
+      padding: 12px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(255, 78, 80, 0.3);
+    }
+
+    .btn-submit::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn-submit:hover::before {
+      left: 100%;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 6px 20px rgba(255, 78, 80, 0.4);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-submit.loading {
+      animation: pulse 1s infinite;
+    }
+
+    /* Image preview */
+    .preview-img {
+      max-width: 100%;
+      margin-top: 10px;
+      border-radius: 10px;
+      display: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .preview-img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Heading */
+    .title {
+      font-weight: bold;
+      color: #333;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    /* Success message */
+    .alert {
+      border-radius: 10px;
+      animation: fadeInUp 0.5s ease-out;
+    }
+
+    /* Loading spinner */
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+      margin-right: 10px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#">🚨 DisasterCare</a>
+
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link active" href="#">Report</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Alerts</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Map</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Form -->
+<div class="container mt-5 d-flex justify-content-center">
+  <div class="col-md-7 form-container">
+
+    <h3 class="mb-4 text-center title">🚨 Report a Disaster</h3>
+
+    <form id="reportForm">
+
+      <!-- Name -->
+      <div class="mb-3">
+        <label class="form-label"><i class="bi bi-person"></i> Your Name</label>
+        <input type="text" class="form-control" placeholder="Enter your name" required>
+      </div>
+
+      <!-- Location -->
+      <div class="mb-3">
+        <label class="form-label"><i class="bi bi-geo-alt"></i> Location</label>
+        <input type="text" class="form-control" placeholder="Enter location" required>
+      </div>
+
+      <!-- Disaster Type -->
+      <div class="mb-3">
+        <label class="form-label"><i class="bi bi-exclamation-triangle"></i> Disaster Type</label>
+        <select class="form-select" required>
+          <option value="">Select Type</option>
+          <option>Flood</option>
+          <option>Earthquake</option>
+          <option>Fire</option>
+          <option>Cyclone</option>
+        </select>
+      </div>
+
+      <!-- Description -->
+      <div class="mb-3">
+        <label class="form-label"><i class="bi bi-chat-left-text"></i> Description</label>
+        <textarea class="form-control" rows="4" placeholder="Describe the situation..." required></textarea>
+      </div>
+
+      <!-- Image Upload -->
+      <div class="mb-3">
+        <label class="form-label"><i class="bi bi-image"></i> Upload Image</label>
+        <input type="file" class="form-control" id="imageInput" accept="image/*">
+        <img id="preview" class="preview-img">
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn btn-submit w-100">
+        Submit Report
+      </button>
+
+    </form>
+
+    <!-- Success Message -->
+    <div id="successMsg" class="alert alert-success mt-3 d-none text-center">
+      ✅ Report submitted successfully!
+    </div>
+
+  </div>
+</div>
+
+<!-- JS -->
+<script>
+  // Image Preview
+  document.getElementById("imageInput").addEventListener("change", function(event) {
+    const file = event.target.files[0];
+    const preview = document.getElementById("preview");
+
+    if (file) {
+      preview.src = URL.createObjectURL(file);
+      preview.style.display = "block";
+    }
+  });
+
+  // Form Submit
+  document.getElementById("reportForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const submitBtn = document.querySelector(".btn-submit");
+    const originalText = submitBtn.innerHTML;
+
+    // Show loading state
+    submitBtn.innerHTML = '<span class="spinner"></span>Submitting...';
+    submitBtn.classList.add("loading");
+    submitBtn.disabled = true;
+
+    // Simulate processing time (in real app, this would be an AJAX call)
+    setTimeout(() => {
+      document.getElementById("successMsg").classList.remove("d-none");
+
+      // Reset form and button
+      this.reset();
+      document.getElementById("preview").style.display = "none";
+
+      // Reset button
+      submitBtn.innerHTML = originalText;
+      submitBtn.classList.remove("loading");
+      submitBtn.disabled = false;
+
+      // Hide success message after 3 seconds
+      setTimeout(() => {
+        document.getElementById("successMsg").classList.add("d-none");
+      }, 3000);
+    }, 2000);
+  });
+</script>
+
+</body>
+</html>
